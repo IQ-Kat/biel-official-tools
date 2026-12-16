@@ -1,0 +1,28 @@
+{
+  "lock_version": 1,
+  "platform": "win_amd64",
+  "runtime": {
+    "store_key": "py/3.12.7-win_amd64",
+    "ecosystem": "py",
+    "version": "3.12.7",
+    "executable_rel": "python/python.exe",
+    "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.12.7%2B20241016-x86_64-pc-windows-msvc-install_only.tar.gz",
+    "sha256": "f05531bff16fa77b53be0776587b97b466070e768e6d5920894de988bdcd547a",
+    "archive_size_bytes": 0
+  },
+  "packages": [
+    {
+      "store_key": "py/idna@3.10/any",
+      "ecosystem": "py",
+      "name": "idna",
+      "version": "3.10",
+      "abi": "any",
+      "import_dirs": [
+        "idna"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl",
+      "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3",
+      "archive_size_bytes": 70442
+    }
+  ]
+}

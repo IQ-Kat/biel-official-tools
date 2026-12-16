@@ -1,0 +1,53 @@
+name: Build Biel Tool Catalog
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "catalog.json"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifests & build deterministic zips
+        run: python .github/scripts/build_catalog.py
+
+      - name: Upload publish archives to GitHub Release (catalog-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view catalog-latest >/dev/null 2>&1; then
+            gh release create catalog-latest \
+              --title "Biel Official Tools Catalog" \
+              --notes "Arsip rilis otomatis untuk semua tool berstatus publish_*." \
+              --latest
+          fi
+          if ls _dist/*.zip >/dev/null 2>&1; then
+            gh release upload catalog-latest _dist/*.zip --clobber
+          fi
+
+      - name: Commit updated catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet catalog.json || [ -n "$(git status --porcelain catalog.json)" ]; then
+            git add catalog.json
+            git commit -m "chore(catalog): sync catalog.json [skip ci]"
+            git push
+          else
+            echo "catalog.json sudah mutakhir, tidak ada commit baru."
+          fi

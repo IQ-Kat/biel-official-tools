@@ -1,0 +1,7 @@
+# Jangan pernah push NTFS Junction & cache lokal ke GitHub
+.env_view/
+__pycache__/
+*.py[cod]
+_dist/
+.DS_Store
+Thumbs.db
