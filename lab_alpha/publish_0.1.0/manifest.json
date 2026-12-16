@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "tool_id": "lab_alpha",
+  "version": "publish_0.1.0",
+  "display_name": "Lab Alpha Probe",
+  "summary": "Kartrid uji sangkar isolasi, deduplikasi, dan firewall Gated.",
+  "author": "dev",
+  "license": "MIT",
+  "runner": {
+    "kind": "oneshot_stdio",
+    "runtime": "py",
+    "runtime_version": "3.12.7",
+    "entrypoint": "main.py",
+    "args": [],
+    "timeout_ms": 8000,
+    "memory_limit_mb": 256,
+    "idle_hibernate_sec": 0,
+    "network_access": false
+  },
+  "dependencies": [
+    {
+      "name": "idna",
+      "version": "3.10",
+      "ecosystem": null,
+      "abi": null
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "ecosystem": null,
+      "abi": null
+    }
+  ],
+  "health_check": {
+    "mode": "smoke_tool",
+    "tool_name": "probe_cage",
+    "sample_args": {
+      "tag": "dry-run-ok"
+    }
+  },
+  "tools": [
+    {
+      "name": "probe_cage",
+      "description": "Melaporkan lokasi runtime, TEMP, dan modul dari dalam Environment Cage.",
+      "risk": "ReadOnly",
+      "usage_hint": "Kirim tag bebas untuk verifikasi sangkar.",
+      "params_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "tag": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "guarded_ping",
+      "description": "Aksi sensitif simulasi untuk memicu persetujuan kapsul Bieland LVL 1.",
+      "risk": "Gated",
+      "usage_hint": "Membutuhkan klik Izinkan dari pengguna di notch Bieland.",
+      "params_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
