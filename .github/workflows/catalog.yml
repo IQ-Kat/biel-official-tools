@@ -14,9 +14,13 @@ permissions:
 jobs:
   publish-catalog:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 native)
+        run: |
+          gh auth setup-git
+          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -27,8 +31,6 @@ jobs:
         run: python .github/scripts/build_catalog.py
 
       - name: Upload publish archives to GitHub Release (catalog-latest)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if ! gh release view catalog-latest >/dev/null 2>&1; then
             gh release create catalog-latest \
@@ -47,7 +49,7 @@ jobs:
           if ! git diff --quiet catalog.json || [ -n "$(git status --porcelain catalog.json)" ]; then
             git add catalog.json
             git commit -m "chore(catalog): sync catalog.json [skip ci]"
-            git push
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "catalog.json sudah mutakhir, tidak ada commit baru."
           fi
