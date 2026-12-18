@@ -1,0 +1,281 @@
+{
+  "lock_version": 1,
+  "platform": "win_amd64",
+  "runtime": {
+    "store_key": "py/3.12.7-win_amd64",
+    "ecosystem": "py",
+    "version": "3.12.7",
+    "executable_rel": "python/python.exe",
+    "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.12.7%2B20241016-x86_64-pc-windows-msvc-install_only.tar.gz",
+    "sha256": "f05531bff16fa77b53be0776587b97b466070e768e6d5920894de988bdcd547a",
+    "archive_size_bytes": 0
+  },
+  "packages": [
+    {
+      "store_key": "py/absl-py@2.5.1/any",
+      "ecosystem": "py",
+      "name": "absl-py",
+      "version": "2.5.1",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl",
+      "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8",
+      "archive_size_bytes": 137673
+    },
+    {
+      "store_key": "py/certifi@2026.11.20/any",
+      "ecosystem": "py",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "archive_size_bytes": 127913
+    },
+    {
+      "store_key": "py/cffi@2.1.1/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "cffi",
+      "version": "2.1.1",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/d9/79/615cc094e2fb508cade7de88d3b4f6c4ec2bab695c97bce9153dc65aadf5/cffi-2.1.1-cp312-cp312-win_amd64.whl",
+      "sha256": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+      "archive_size_bytes": 185919
+    },
+    {
+      "store_key": "py/contourpy@1.4.0/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/50/a9/dab08786bb4d77ef9a046b3c1be923be4e73c5d07d91f5a54e8ea9b09e41/contourpy-1.4.0-cp312-cp312-win_amd64.whl",
+      "sha256": "6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c",
+      "archive_size_bytes": 234083
+    },
+    {
+      "store_key": "py/cycler@0.12.1/any",
+      "ecosystem": "py",
+      "name": "cycler",
+      "version": "0.12.1",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "archive_size_bytes": 8321
+    },
+    {
+      "store_key": "py/flatbuffers@25.12.19/any",
+      "ecosystem": "py",
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "archive_size_bytes": 26661
+    },
+    {
+      "store_key": "py/fonttools@4.69.1/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/37/a4/c64ac8a6259a43b00e1690898d25df897cc6ccdd61b3336c49048ed7e5bc/fonttools-4.69.1-cp312-cp312-win_amd64.whl",
+      "sha256": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+      "archive_size_bytes": 2969315
+    },
+    {
+      "store_key": "py/kiwisolver@1.5.1/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/6e/7c/7b210498f9f92e1cd7855f260fa69ef056881087b199ee20c208f0e4189a/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl",
+      "sha256": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+      "archive_size_bytes": 70748
+    },
+    {
+      "store_key": "py/matplotlib@3.11.2/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/04/93/0d239bde12b308262265c2d98909b2f0ecad2b5deeae96241642e822e9c7/matplotlib-3.11.2-cp312-cp312-win_amd64.whl",
+      "sha256": "c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43",
+      "archive_size_bytes": 9349409
+    },
+    {
+      "store_key": "py/mediapipe@1.4.0/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "mediapipe",
+      "version": "1.4.0",
+      "abi": "cp312-win_amd64",
+      "direct": true,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/e2/d7/39833dd73c62f82802000b98c579a7e0beabb0b0a67b26c2536ccb0f1582/mediapipe-1.4.0-py3-none-win_amd64.whl",
+      "sha256": "584822d48995141ba4ee0611b710258dfbe06ec8e413ccbe0de52a903d20daef",
+      "archive_size_bytes": 34730902
+    },
+    {
+      "store_key": "py/numpy@2.5.5/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "numpy",
+      "version": "2.5.5",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "archive_size_bytes": 12580189
+    },
+    {
+      "store_key": "py/opencv-contrib-python@5.1.0.95/abi3-win_amd64",
+      "ecosystem": "py",
+      "name": "opencv-contrib-python",
+      "version": "5.1.0.95",
+      "abi": "abi3-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/08/25/44cfef9bed5a9ff04ef607c8958cd0849dcbfe14731705dc6846806e1e69/opencv_contrib_python-5.1.0.95-cp37-abi3-win_amd64.whl",
+      "sha256": "327eb8c6399eb4bf71868c8fc0431c3b984bb444962d5ed958656d8c7b4bdbf6",
+      "archive_size_bytes": 59258619
+    },
+    {
+      "store_key": "py/packaging@26.4/any",
+      "ecosystem": "py",
+      "name": "packaging",
+      "version": "26.4",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "archive_size_bytes": 140049
+    },
+    {
+      "store_key": "py/pillow@13.0.0/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "pillow",
+      "version": "13.0.0",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "archive_size_bytes": 7272166
+    },
+    {
+      "store_key": "py/pycparser@3.12/any",
+      "ecosystem": "py",
+      "name": "pycparser",
+      "version": "3.12",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "archive_size_bytes": 62600
+    },
+    {
+      "store_key": "py/pyparsing@3.3.4/any",
+      "ecosystem": "py",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl",
+      "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+      "archive_size_bytes": 124815
+    },
+    {
+      "store_key": "py/python-dateutil@4.0.0/any",
+      "ecosystem": "py",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "archive_size_bytes": 92853
+    },
+    {
+      "store_key": "py/sounddevice@0.5.6/cp312-win_amd64",
+      "ecosystem": "py",
+      "name": "sounddevice",
+      "version": "0.5.6",
+      "abi": "cp312-win_amd64",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/8d/3e/cbc593c31a5f0d817b3fe97e64aa8461bd0f55cb07b67ce1b776296ae336/sounddevice-0.5.6-py3-none-win_amd64.whl",
+      "sha256": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4",
+      "archive_size_bytes": 1009630
+    },
+    {
+      "store_key": "py/tzdata@2026.6/any",
+      "ecosystem": "py",
+      "name": "tzdata",
+      "version": "2026.6",
+      "abi": "any",
+      "direct": false,
+      "import_dirs": [
+        "*"
+      ],
+      "download_url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "archive_size_bytes": 348210
+    }
+  ]
+}

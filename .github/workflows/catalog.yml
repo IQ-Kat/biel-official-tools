@@ -1,55 +1,82 @@
-name: Build Biel Tool Catalog
+name: Build & Publish Biel Tool Catalog
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "catalog.json"
-      - "README.md"
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag containing signed .bitz assets"
+        required: false
+        default: "catalog-latest"
+  release:
+    types: [published, edited, released]
 
 permissions:
   contents: write
 
+concurrency:
+  group: catalog-indexer
+  cancel-in-progress: false
+
 jobs:
-  publish-catalog:
+  index-catalog:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: ${{ github.event.inputs.release_tag || github.event.release.tag_name || 'catalog-latest' }}
     steps:
-      - name: Checkout repository (SHA-256 native)
-        run: |
-          gh auth setup-git
-          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
+      - name: Check out main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Setup Python
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Validate manifests & build deterministic zips
-        run: python .github/scripts/build_catalog.py
+      - name: Install cryptography for Ed25519 verification
+        run: python -m pip install --no-cache-dir cryptography
 
-      - name: Upload publish archives to GitHub Release (catalog-latest)
+      - name: Download signed .bitz assets from release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if ! gh release view catalog-latest >/dev/null 2>&1; then
-            gh release create catalog-latest \
-              --title "Biel Official Tools Catalog" \
-              --notes "Arsip rilis otomatis untuk semua tool berstatus publish_*." \
-              --latest
+          mkdir -p _dist_release
+          if gh release view "$RELEASE_TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release download "$RELEASE_TAG" \
+              --repo "${{ github.repository }}" \
+              --pattern "*.bitz" \
+              --dir _dist_release || true
+          else
+            echo "::notice::Release tag '$RELEASE_TAG' does not exist yet; generating empty catalog."
           fi
-          if ls _dist/*.zip >/dev/null 2>&1; then
-            gh release upload catalog-latest _dist/*.zip --clobber
+          ls -la _dist_release
+
+      - name: Verify .bitz signatures and build catalog.json
+        run: |
+          python .github/scripts/build_catalog.py \
+            --dist-dir _dist_release \
+            --repo "${{ github.repository }}" \
+            --release-tag "$RELEASE_TAG" \
+            --output catalog.json
+
+      - name: Upload catalog.json asset to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" catalog.json \
+              --repo "${{ github.repository }}" \
+              --clobber
           fi
 
-      - name: Commit updated catalog.json
+      - name: Sync catalog.json to main branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet catalog.json || [ -n "$(git status --porcelain catalog.json)" ]; then
-            git add catalog.json
-            git commit -m "chore(catalog): sync catalog.json [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+          if git diff --quiet -- catalog.json; then
+            echo "catalog.json is already up to date on main."
           else
-            echo "catalog.json sudah mutakhir, tidak ada commit baru."
+            git add catalog.json
+            git commit -m "chore(catalog): sync verified .bitz catalog index [skip ci]"
+            git push origin HEAD:main
           fi

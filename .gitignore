@@ -1,7 +1,19 @@
-# Jangan pernah push NTFS Junction & cache lokal ke GitHub
+# Kunci privat & identitas developer (DILARANG KERAS commit ke repo publik)
+*.bielkey
+dev_keys/
+
+# Artefak build & distribusi lokal .bitz
+_dist/
+
+# NTFS Junction, virtual environment, dan cache runtime lokal
 .env_view/
 __pycache__/
-*.py[cod]
-_dist/
+*.pyc
+*.pyo
+.venv/
+venv/
+state/
+
+# Metadata OS
 .DS_Store
 Thumbs.db

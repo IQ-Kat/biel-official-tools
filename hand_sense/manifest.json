@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "tool_uid": "bitz_8d18bc80166d",
+  "tool_id": "hand_sense",
+  "version": "0.1.0",
+  "display_name": "Finger Sign Reader",
+  "summary": "Membaca jumlah jari (0-5) dan isyarat tangan (jempol, peace, metal, shaka, telapak) lewat webcam offline + generator nama biometrik.",
+  "author": "Biel Official",
+  "license": "MIT",
+  "runner": {
+    "kind": "oneshot_stdio",
+    "runtime": "py",
+    "runtime_version": "3.12.7",
+    "entrypoint": "main.py",
+    "args": [],
+    "timeout_ms": 30000,
+    "memory_limit_mb": 768,
+    "idle_hibernate_sec": 180,
+    "network_access": false
+  },
+  "dependencies": [
+    {
+      "name": "mediapipe",
+      "version": "1.4.0",
+      "ecosystem": "py",
+      "abi": null
+    }
+  ],
+  "health_check": {
+    "mode": "invoke",
+    "tool_name": "ping",
+    "sample_args": {
+      "text": "cek mesin hand_sense"
+    }
+  },
+  "tools": [
+    {
+      "name": "ping",
+      "description": "Uji internal kesiapan OpenCV, MediaPipe, dan model offline tanpa menyalakan kamera (non-Biner).",
+      "risk": "ReadOnly",
+      "usage_hint": "Internal health check Biel",
+      "params_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "description": "Teks uji coba",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "teacher": null
+    },
+    {
+      "name": "read_fingers",
+      "description": "Menyalakan webcam sebentar secara senyap untuk membaca jumlah jari (0-5) dan mengenali isyarat tangan (jempol, peace, metal, shaka, telapak).",
+      "risk": "ReadOnly",
+      "usage_hint": "Baca jumlah jari dan isyarat tangan di depan kamera",
+      "params_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "camera_index": {
+            "description": "Indeks webcam (default 0 untuk kamera utama)",
+            "type": "integer"
+          },
+          "sample_frames": {
+            "description": "Jumlah frame voting agar deteksi stabil (5-30, default 12)",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "teacher": {
+        "example_msg": "camera_index=0 sample_frames=12",
+        "allow_nlp": true,
+        "fields": {
+          "camera_index": {
+            "aliases": [
+              "kamera",
+              "webcam",
+              "cam",
+              "indeks",
+              "camera"
+            ],
+            "hint": "opsional, angka indeks webcam (0 untuk kamera utama)",
+            "example": "0"
+          },
+          "sample_frames": {
+            "aliases": [
+              "frame",
+              "sampel",
+              "jepretan",
+              "frames",
+              "jumlah frame"
+            ],
+            "hint": "opsional, jumlah frame voting 5 sampai 30 (default 12)",
+            "example": "12"
+          }
+        }
+      }
+    },
+    {
+      "name": "finger_name_forge",
+      "description": "Membaca jumlah jari (1-5) di kamera lalu menempa kombinasi nama unik dari huruf ikbal, iqkat, dan katili sesuai gaya pilihan.",
+      "risk": "ReadOnly",
+      "usage_hint": "Angkat 1-5 jari untuk membuat kombinasi nama unik",
+      "params_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "camera_index": {
+            "description": "Indeks webcam (default 0)",
+            "type": "integer"
+          },
+          "sample_frames": {
+            "description": "Jumlah frame voting (default 12)",
+            "type": "integer"
+          },
+          "style": {
+            "description": "Gaya nama yang ditempa: cyber, klasik, atau singkat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "style"
+        ],
+        "type": "object"
+      },
+      "teacher": {
+        "example_msg": "style=cyber camera_index=0",
+        "allow_nlp": true,
+        "fields": {
+          "camera_index": {
+            "aliases": [
+              "kamera",
+              "webcam",
+              "cam",
+              "indeks",
+              "camera"
+            ],
+            "hint": "opsional, angka indeks webcam (default 0)",
+            "example": "0"
+          },
+          "sample_frames": {
+            "aliases": [
+              "frame",
+              "sampel",
+              "frames"
+            ],
+            "hint": "opsional, jumlah frame voting 5 sampai 30 (default 12)",
+            "example": "12"
+          },
+          "style": {
+            "aliases": [
+              "gaya",
+              "tema",
+              "mode",
+              "jenis",
+              "format"
+            ],
+            "hint": "wajib, pilih salah satu gaya nama: cyber, klasik, atau singkat",
+            "example": "cyber"
+          }
+        }
+      }
+    }
+  ]
+}
