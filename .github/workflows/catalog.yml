@@ -23,10 +23,12 @@ jobs:
     env:
       RELEASE_TAG: ${{ github.event.inputs.release_tag || github.event.release.tag_name || 'catalog-latest' }}
     steps:
-      - name: Check out main branch
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Check out main branch (SHA-256 native)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh auth setup-git
+          git clone --depth=1 --branch main "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
