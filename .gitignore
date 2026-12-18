@@ -2,8 +2,9 @@
 *.bielkey
 dev_keys/
 
-# Artefak build & distribusi lokal .bitz
+# Artefak build, indeks katalog rilis & distribusi lokal .bitz
 _dist/
+catalog.json
 
 # NTFS Junction, virtual environment, dan cache runtime lokal
 .env_view/

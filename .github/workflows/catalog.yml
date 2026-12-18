@@ -68,15 +68,3 @@ jobs:
               --repo "${{ github.repository }}" \
               --clobber
           fi
-
-      - name: Sync catalog.json to main branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- catalog.json; then
-            echo "catalog.json is already up to date on main."
-          else
-            git add catalog.json
-            git commit -m "chore(catalog): sync verified .bitz catalog index [skip ci]"
-            git push origin HEAD:main
-          fi
