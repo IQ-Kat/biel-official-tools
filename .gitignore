@@ -1,0 +1,10 @@
+# Paket matang hanya boleh masuk GitHub Releases, bukan branch main
+*.bitz
+
+# Output simulasi lokal & cache Python
+catalog.json
+out/
+tmp/
+__pycache__/
+*.pyc
+.venv/
