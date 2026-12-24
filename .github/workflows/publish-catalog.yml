@@ -2,7 +2,9 @@ name: Publish Catalog
 
 on:
   release:
-    types: [published, edited, deleted, prereleased, released]
+    # Hapus `published` agar rilis Stable tidak memicu double-run;
+    # tambah `unpublished` agar rilis yang ditarik balik ke draft otomatis hilang dari katalog.
+    types: [released, prereleased, edited, deleted, unpublished]
   workflow_dispatch:
 
 concurrency:
