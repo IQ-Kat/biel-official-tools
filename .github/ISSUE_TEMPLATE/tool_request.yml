@@ -1,0 +1,45 @@
+name: Usulan Tool Baru
+description: Ajukan ide atau kebutuhan paket tool baru untuk ekosistem Biel.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bagikan ide tool yang ingin kamu lihat di **Toko Resmi Biel**.
+        Harap jelaskan masalahnya secara ringkas dan konkret.
+
+  - type: input
+    id: tool_idea
+    attributes:
+      label: Nama / Ide Tool
+      placeholder: Contoh: Konverter Gambar Massal
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang Diselesaikan
+      description: Kebutuhan atau hambatan apa yang ingin diselesaikan oleh tool ini?
+      placeholder: Saat ini saya harus melakukan ... secara manual berulang kali.
+    validations:
+      required: true
+
+  - type: textarea
+    id: usage_example
+    attributes:
+      label: Contoh Penggunaan
+      description: Berikan contoh input, proses yang diinginkan, dan output yang diharapkan.
+      placeholder: |
+        - Input: ...
+        - Proses: ...
+        - Output: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Referensi atau Catatan Tambahan (Opsional)
+      placeholder: Tautan inspirasi atau batasan penggunaan yang perlu diperhatikan.

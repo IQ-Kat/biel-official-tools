@@ -1,0 +1,62 @@
+name: Laporan Bug Tool
+description: Laporkan masalah atau perilaku tidak sesuai pada paket tool resmi di Toko Resmi Biel.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih telah melaporkan kendala.
+        **Jangan** membuka Issue publik untuk celah keamanan atau menyertakan data pribadi/rahasia. Untuk laporan keamanan, gunakan tab **Security → Report a vulnerability**.
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: Nama Tool
+      placeholder: Contoh: PDF Ringkas
+    validations:
+      required: true
+
+  - type: input
+    id: tool_version
+    attributes:
+      label: Versi Tool (SemVer)
+      placeholder: Contoh: 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: biel_version
+    attributes:
+      label: Versi Aplikasi Biel & Sistem Operasi
+      placeholder: Contoh: Biel 0.1.0 · Windows 11 23H2
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah Reproduksi
+      description: Tuliskan langkah singkat agar masalah dapat diulangi.
+      placeholder: |
+        1. Pasang tool dari Toko Resmi Biel.
+        2. Aktifkan tool ke status ON.
+        3. Jalankan aksi ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Hasil yang Diharapkan vs Aktual
+      placeholder: |
+        - Diharapkan: ...
+        - Aktual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Catatan / Log Pendukung (Opsional)
+      description: Hapus informasi sensitif sebelum menempelkan log.

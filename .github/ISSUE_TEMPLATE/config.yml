@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Laporkan Celah Keamanan (Privat)
+    url: https://github.com/IQ-Kat/biel-official-tools/security/advisories/new
+    about: Gunakan Private Vulnerability Reporting untuk laporan keamanan — jangan buka Issue publik.
+  - name: Kebijakan Keamanan
+    url: https://github.com/IQ-Kat/biel-official-tools/blob/main/SECURITY.md
+    about: Baca cakupan dukungan dan panduan pelaporan kerentanan secara bertanggung jawab.

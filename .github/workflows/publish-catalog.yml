@@ -1,0 +1,67 @@
+name: Publish Catalog
+
+on:
+  release:
+    types: [published, edited, deleted, prereleased, released]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-biel-catalog
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish-catalog:
+    name: Build and publish catalog-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name != 'catalog-latest'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build catalog.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_catalog.py --repo "${{ github.repository }}" --output catalog.json
+
+      - name: Publish catalog-latest if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="catalog-latest"
+          ASSET="catalog.json"
+
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Creating $TAG release and uploading $ASSET..."
+            gh release create "$TAG" "$ASSET" \
+              --repo "$REPO" \
+              --title "Catalog Feed (latest)" \
+              --notes "Automated catalog index for Biel Official Tools." \
+              --latest=false
+            exit 0
+          fi
+
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          if gh release download "$TAG" --repo "$REPO" --pattern "$ASSET" --dir "$TMP_DIR" >/dev/null 2>&1; then
+            OLD_SUM="$(sha256sum "$TMP_DIR/$ASSET" | awk '{print $1}')"
+            NEW_SUM="$(sha256sum "$ASSET" | awk '{print $1}')"
+            if [ "$OLD_SUM" = "$NEW_SUM" ]; then
+              echo "Catalog unchanged — skipping upload to preserve ETag"
+              exit 0
+            fi
+          fi
+
+          echo "Catalog changed — uploading updated $ASSET to $TAG..."
+          gh release upload "$TAG" "$ASSET" --repo "$REPO" --clobber
